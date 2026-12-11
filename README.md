@@ -117,7 +117,7 @@ Longer-running programs are in `timing-arithmetic` and `timing-loadstore`. The s
 
 ## Limitations
 
-* A policy must be an acyclic directed graph with at most 256 tags. It is closed reflexively and transitively, so non-reflexive and non-transitive policies are not supported.
+* A policy must be an acyclic directed graph with at most 256 tags. It is closed reflexively and transitively, so non-reflexive and non-transitive policies are not supported. This is a simplification of the prototype, not of the underlying model: it allows the resulting tags to be precomputed for all pairs of tags.
 * Only initialized global variables can be tagged.
 * When incompatible tags interact, the simulator stops with an error.
 
