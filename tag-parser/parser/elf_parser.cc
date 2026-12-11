@@ -89,8 +89,8 @@ elf_data_t::elf_data_t(const char *file_name) :
 			int entries = eshdr.shdr.sh_size / sizeof(Elf64_Sym);
 			for (int i = 0; i < entries; i++) {
 				std::string name(str_table + sym_table[i].st_name);
-				elf_symbol_t symbol = {name, ELF64_ST_TYPE(sym_table[i].st_info),
-					ELF64_ST_BIND(sym_table[i].st_info), sym_table[i].st_other,
+				elf_symbol_t symbol = {name, static_cast<uint8_t>(ELF64_ST_TYPE(sym_table[i].st_info)),
+					static_cast<uint8_t>(ELF64_ST_BIND(sym_table[i].st_info)), sym_table[i].st_other,
 					sym_table[i].st_shndx, sym_table[i].st_value,
 					sym_table[i].st_size};
 				symbol_table[name] = symbol;

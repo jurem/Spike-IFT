@@ -5,7 +5,7 @@
 #include <string>
 #include <map>
 
-#include "elf.h"
+#include "elf_compat.h"
 
 
 typedef struct {

@@ -2,7 +2,7 @@
 #include <fstream>
 #include <errno.h>
 #include <cstring>
-#include "elf.h"
+#include "elf_compat.h"
 #include <unistd.h>
 #include <fcntl.h>
 #include <vector>
