@@ -19,7 +19,7 @@
 const std::string policy_output_file_name = "policy.mtag";
 const std::string tags_output_file_name = "tags.mtag";
 
-void print_tags(
+bool print_tags(
 		std::ofstream& out,
 		elf_data_t& elf_data,
 		const tag_data_t& tag_data,
@@ -78,9 +78,14 @@ int main(int argc, char *argv[]) {
 	}
 
 	std::ofstream out_file(policy_output_file_name);
-	if (out_file.is_open()) {
-		policy->dump(out_file);
-		print_tags(out_file, *elf_data, *tag_data, *policy);
+	if (!out_file.is_open()) {
+		std::cerr << "Couldn't open '" << policy_output_file_name << "'!" << std::endl;
+		exit(1);
+	}
+	policy->dump(out_file);
+	if (!print_tags(out_file, *elf_data, *tag_data, *policy)) {
+		// An untagged symbol would silently get the default tag.
+		exit(1);
 	}
 
 	std::ofstream dup_elf(tags_output_file_name, std::ios::out | std::ios::binary);
@@ -92,11 +97,12 @@ int main(int argc, char *argv[]) {
 	return 0;
 }
 
-void print_tags(
+bool print_tags(
 		std::ofstream& out,
 		elf_data_t& elf_data,
 		const tag_data_t& tag_data,
 		const policy_t& policy) {
+	bool ok = true;
 	for (auto &tag_entry : tag_data.getentries()) {
 		try {
 			elf_symbol_t elf_symbol = elf_data.get_symbol_info(tag_entry.symbol);
@@ -110,10 +116,12 @@ void print_tags(
 			}
 			out_print_line(out, elf_symbol.value, elf_symbol.size, policy.tag_index(tag_entry.tag));
 		} catch (std::runtime_error& e) {
-			std::cerr << "Couldn't locate symbol '" <<  tag_entry.symbol
-				<< "' in the ELF file!" << std::endl;
+			std::cerr << "Couldn't tag symbol '" << tag_entry.symbol
+				<< "': " << e.what() << std::endl;
+			ok = false;
 		}
 	}
+	return ok;
 }
 
 static inline void out_print_line(std::ofstream& out, const uint64_t addr,
