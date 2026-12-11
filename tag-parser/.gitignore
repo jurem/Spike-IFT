@@ -1,0 +1,53 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+build/
+autom4te.cache/
+.*.swp
+.gdb_history
+
+.vscode/
+
+*~
+
+# Test file outputs
+*.in
+*.out
+*.time
+*.mtag
+
+!time.out
+!time-no-tags.out
+!time-tags.out
+!measurements.out
+!args.in

@@ -1,0 +1,12 @@
+topology PP : linear
+	"public", "private"
+
+pg in {
+	file : "stdin"
+	tag = "PP.private"
+}
+
+pg out {
+	file : "stdout"
+	tag = "PP.public"
+}

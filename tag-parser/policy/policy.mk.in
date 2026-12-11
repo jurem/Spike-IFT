@@ -1,0 +1,18 @@
+ policy_intdeps   = @policy_intdeps@
+ policy_cppflags  = @policy_cppflags@
+ policy_ldflags   = @policy_ldflags@
+ policy_libs      = @policy_libs@
+
+policy_hdrs = \
+	lexer.h \
+	synan.h \
+	ast.h \
+	policy.h \
+	lca.h \
+
+policy_srcs = \
+	lexer.cc \
+	synan.cc \
+	ast.cc \
+	policy.cc \
+	lca.cc \
