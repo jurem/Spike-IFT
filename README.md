@@ -123,6 +123,10 @@ Longer-running programs are in `timing-arithmetic` and `timing-loadstore`. The s
 
 ## Authors and license
 
-The tag propagation in `riscv-isa-sim` and the `tag-parser` were developed by Lovro Habjan as part of a master's thesis at the University of Ljubljana, Faculty of Computer and Information Science. The original repositories are [mag-riscv-isa-sim](https://github.com/habjanlovro/mag-riscv-isa-sim) and [mag-tag-parser](https://github.com/habjanlovro/mag-tag-parser).
+The tag propagation in `riscv-isa-sim` and the `tag-parser` were developed by Lovro Habjan as part of a master's thesis:
 
-Spike and the proxy kernel are distributed under their respective licenses, see `riscv-isa-sim/LICENSE` and `riscv-pk/LICENSE`.
+> Lovro Habjan. *Navidezni stroj s sledenjem pretoku informacij z označevanjem* (Virtual machine with tag-based information flow tracking). Master's thesis, University of Ljubljana, Faculty of Computer and Information Science, 2022. <http://hdl.handle.net/20.500.12556/RUL-142892>
+
+The original repositories are [mag-riscv-isa-sim](https://github.com/habjanlovro/mag-riscv-isa-sim) and [mag-tag-parser](https://github.com/habjanlovro/mag-tag-parser).
+
+As stated in the thesis, its source code is licensed under the GNU General Public License, version 3 or later, and so are our modifications, see `LICENSE`. The original Spike and the proxy kernel are distributed under their own licenses, see `riscv-isa-sim/LICENSE` and `riscv-pk/LICENSE`.
