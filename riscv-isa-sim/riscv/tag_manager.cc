@@ -512,6 +512,15 @@ T tag_manager_t::store(const uint8_t pc_addr_tag, const reg_t store_addr,
 				<< std::hex << store_addr << std::dec << std::endl;
 			throw std::runtime_error(oss.str());
 		}
+		// The address (RS1) selects which location is written, and the
+		// locations that are not written keep their tags. Like a branch,
+		// this is a choice that depends on RS1, so its tag flows into the
+		// PC (see tests/address-leak).
+		uint8_t new_pc_tag = memory->lca(pc_tag, rs1);
+		if (new_pc_tag == TAG_INVALID) {
+			throw std::runtime_error("Error store()! lca(PC, RS1) invalid tag!");
+		}
+		pc_tag = new_pc_tag;
 		T result = 0;
 		for (size_t i = 0; i < sizeof result; i++) {
 			result |= (uint64_t)new_tag << (8 * i);

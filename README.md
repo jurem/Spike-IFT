@@ -41,12 +41,13 @@ mkdir -p build/spike build/pk build/parser
 ./run-tests.sh
 ```
 
-The script runs each test program without and with tag propagation and compares the output with the expected one. It ends with `Passed: 20, failed: 0`.
+The script runs each test program without and with tag propagation and compares the output with the expected one. It ends with `Passed: 24, failed: 0`.
 
 | Test | Demonstrates |
 |---|---|
 | `hello-privacy` | Public data is printed, private data is blocked |
 | `missing-branch` | Implicit flow: output is blocked whether or not the branch on private data is taken |
+| `address-leak` | Implicit flow through a write address: the address tag flows into the PC, so output is blocked |
 | `pg-in` | Data read through an input perimeter guard is tagged, and hence not printed |
 | `floats` | Propagation through floating-point instructions |
 | `half-tag` | Tags of individual bytes in a string |
@@ -118,7 +119,7 @@ Longer-running programs are in `timing-arithmetic` and `timing-loadstore`. The s
 ## Limitations
 
 * A policy must be an acyclic directed graph with at most 256 tags. It is closed reflexively and transitively, so non-reflexive and non-transitive policies are not supported. This is a simplification of the prototype, not of the underlying model: it allows the resulting tags to be precomputed for all pairs of tags.
-* Only initialized global variables can be tagged.
+* Only global variables initialized to nonzero values can be tagged: zero-initialized variables are placed in `.bss` or `.sbss`, which have no contents in the ELF file. `tag-parser` stops with an error if it cannot tag a symbol.
 * When incompatible tags interact, the simulator stops with an error.
 
 ## Authors and license

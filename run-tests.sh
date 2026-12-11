@@ -99,6 +99,13 @@ run missing-branch-false missing-branch/missing-branch.{c,tags,policy} \
 run missing-branch-true missing-branch/missing-branch.{c,tags,policy} \
 	"6$NL" "" "" -DEQUALITY
 
+# Implicit flow through a write address: the address tag flows into the PC,
+# so output must be blocked for both private values (see readme.md).
+run address-leak-one address-leak/address-leak.{c,tags,policy} \
+	"7$NL" ""
+run address-leak-two address-leak/address-leak.{c,tags,policy} \
+	"3$NL" "" "" -DTWO
+
 # Input perimeter guard.
 run pg-in pg-in/pg-in.{c,tags,policy} \
 	"Please enter password:${NL}Password: 12345678$NL" \
